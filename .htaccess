@@ -1,0 +1,16 @@
+DirectoryIndex index.html main.html index1.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^$ /index.html [R=302,L]
+RewriteRule ^sitemap\.xml$ sitemap.xml [L]
+RewriteRule ^robots\.txt$ robots.txt [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+<FilesMatch "\.(html?)$">
+Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+Header set Pragma "no-cache"
+Header set Expires "0"
+</FilesMatch>
+</IfModule>
